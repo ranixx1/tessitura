@@ -136,6 +136,14 @@ export class ChamadosComponent implements OnInit {
     ]);
   }
 
+  normalizarTexto(texto: string): string {
+    return texto
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .trim();
+  }
+
   formatarStatus(
     status: string,
   ): string {
@@ -203,11 +211,12 @@ export class ChamadosComponent implements OnInit {
           !this.filtroCategoria ||
           chamado.categoria?.nome === this.filtroCategoria;
 
-        const textoOk =
-          !this.filtroTexto ||
-          chamado.titulo.toLowerCase().includes(this.filtroTexto.toLowerCase()) ||
-          chamado.descricao.toLowerCase().includes(this.filtroTexto.toLowerCase());
+        const textoBusca = this.normalizarTexto(this.filtroTexto);
 
+        const textoOk =
+          !textoBusca ||
+          this.normalizarTexto(chamado.titulo ?? '').includes(textoBusca) ||
+          this.normalizarTexto(chamado.descricao ?? '').includes(textoBusca);
         return statusOk && prioridadeOk && portalOk && categoriaOk && textoOk;
       })
       .sort((a, b) =>

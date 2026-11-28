@@ -58,54 +58,82 @@
         </div>
     </section>
 
-    <div class="members-card" *ngIf="timeSelecionado">
-        <div class="members-header">
-            <h2>Membros do time: {{ timeSelecionado.nome }}</h2>
-            <span>{{ timeSelecionado.membros.length }} participante(s)</span>
-        </div>
+    <div class="modal-overlay" *ngIf="timeSelecionado" (click)="fecharModal()">
+        <div class="members-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+            (click)="$event.stopPropagation()">
 
-        <div class="add-member">
-            <select [(ngModel)]="usuarioSelecionado">
-                <option [ngValue]="null">Selecione um usuário para adicionar</option>
-                <option *ngFor="let usuario of usuarios" [ngValue]="usuario.id">
-                    {{ usuario.username }} — {{ usuario.email }}
-                </option>
-            </select>
+            <div class="modal-header">
 
-            <app-button (click)="adicionarMembro()">
-                Adicionar membro
-            </app-button>
-        </div>
+                <div class="modal-title-group">
+                    <h2 id="modal-title">
+                        Membros do time: {{ timeSelecionado.nome }}
+                    </h2>
 
-        <div class="membros-lista" *ngIf="timeSelecionado.membros.length > 0">
-
-            <div class="membro" *ngFor="let userId of timeSelecionado.membros">
-
-                <div class="membro-content">
-                    <div class="membro-avatar">
-                        {{ obterIniciais(obterUsuario(userId)?.username) }}
-                    </div>
-
-                    <div class="membro-info">
-                        <strong>
-                            {{ obterUsuario(userId)?.username || 'Usuário #' + userId }}
-                        </strong>
-                        <small>
-                            {{ obterUsuario(userId)?.email }}
-                        </small>
-                    </div>
+                    <span>
+                        {{ timeSelecionado.membros.length }} participante(s)
+                    </span>
                 </div>
 
-                <button type="button" class="remove-member" (click)="removerMembro(userId)">
-                    Remover
+                <button type="button" class="modal-close" (click)="fecharModal()" aria-label="Fechar modal">
+                    &times;
                 </button>
 
             </div>
 
-        </div>
+            <div class="add-member">
 
-        <div class="empty-state" *ngIf="timeSelecionado.membros.length === 0">
-            Este time ainda não possui membros associados.
+                <select [(ngModel)]="usuarioSelecionado">
+                    <option [ngValue]="null">
+                        Selecione um usuário para adicionar
+                    </option>
+
+                    <option *ngFor="let usuario of usuarios" [ngValue]="usuario.id">
+                        {{ usuario.username }} — {{ usuario.email }}
+                    </option>
+                </select>
+
+                <app-button (click)="adicionarMembro()">
+                    Adicionar membro
+                </app-button>
+
+            </div>
+
+            <div class="membros-lista" *ngIf="timeSelecionado.membros.length > 0">
+
+                <div class="membro" *ngFor="let userId of timeSelecionado.membros">
+
+                    <div class="membro-content">
+
+                        <div class="membro-avatar">
+                            {{ obterIniciais(obterUsuario(userId)?.username) }}
+                        </div>
+
+                        <div class="membro-info">
+
+                            <strong>
+                                {{ obterUsuario(userId)?.username || 'Usuário #' + userId }}
+                            </strong>
+
+                            <small>
+                                {{ obterUsuario(userId)?.email }}
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <button type="button" class="remove-member" (click)="removerMembro(userId)">
+                        Remover
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="empty-state" *ngIf="timeSelecionado.membros.length === 0">
+                Este time ainda não possui membros associados.
+            </div>
+
         </div>
     </div>
 
