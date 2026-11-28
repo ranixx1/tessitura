@@ -76,8 +76,7 @@ $spacing-16: 4rem;
 // Typography
 // --------------------------------------------
 
-$font-family-base:
-  Inter,
+$font-family-base: Inter,
   -apple-system,
   BlinkMacSystemFont,
   'Segoe UI',
@@ -124,12 +123,10 @@ $radius-full: 9999px;
 
 $shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
 
-$shadow-md:
-  0 4px 6px -1px rgba(0, 0, 0, 0.08),
+$shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08),
   0 2px 4px -2px rgba(0, 0, 0, 0.05);
 
-$shadow-lg:
-  0 10px 15px -3px rgba(0, 0, 0, 0.08),
+$shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08),
   0 4px 6px -4px rgba(0, 0, 0, 0.05);
 
 // --------------------------------------------
@@ -148,3 +145,66 @@ $container-max-width: 1280px;
 
 $sidebar-width: 260px;
 $navbar-height: 64px;
+
+:root {
+  color-scheme: light;
+
+  --color-background: #{$color-background};
+  --color-surface: #{$color-surface};
+
+  --color-text-primary: #{$color-text-primary};
+  --color-text-secondary: #{$color-text-secondary};
+  --color-text-muted: #{$color-text-muted};
+
+  --color-border: #{$color-border};
+  --color-border-strong: #{$color-border-strong};
+
+  --color-primary: #{$color-primary};
+  --color-primary-hover: #{$color-primary-hover};
+  --color-primary-light: #{$color-primary-light};
+  --color-surface-muted: #f9fafb;
+  --color-surface-sunken: #f2f4f7;
+
+  --color-info-bg: #eff8ff;
+  --color-info-fg: #175cd3;
+  --color-info-border: #b2ddff;
+  --color-danger-bg: #fef3f2;
+  --color-danger-fg: #b42318;
+  --color-danger-border: #fecdca;
+  --color-success-bg: #ecfdf3;
+  --color-success-fg: #027a48;
+  --color-warning-bg: #fffaeb;
+  --color-warning-fg: #b54708;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-background: #0f172a;
+  --color-surface: #1e293b;
+
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #cbd5e1;
+  --color-text-muted: #94a3b8;
+
+  --color-border: #334155;
+  --color-border-strong: #475569;
+
+  --color-primary: #818cf8;
+  --color-primary-hover: #6366f1;
+  --color-primary-light: #312e81;
+
+  --color-surface-muted: #1a2438;
+  --color-surface-sunken: #243145;
+
+  --color-info-bg: #172554;
+  --color-info-fg: #93c5fd;
+  --color-info-border: #1e3a8a;
+  --color-danger-bg: #450a0a;
+  --color-danger-fg: #fca5a5;
+  --color-danger-border: #7f1d1d;
+  --color-success-bg: #052e16;
+  --color-success-fg: #86efac;
+  --color-warning-bg: #451a03;
+  --color-warning-fg: #fcd34d;
+}

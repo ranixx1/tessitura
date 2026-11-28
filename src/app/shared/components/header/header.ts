@@ -1,5 +1,5 @@
 import { Component, ElementRef, HostListener, computed, inject, signal } from '@angular/core';
-
+import { ThemeService } from '../../../core/services/theme.service';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -19,6 +19,7 @@ export class HeaderComponent {
   private readonly jwtService = inject(JwtService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
+  readonly themeService = inject(ThemeService);
   readonly menuOpen = signal(false);
   readonly userName = signal(this.jwtService.getUsername());
   readonly userInitial = computed(() => this.userName()?.charAt(0)?.toUpperCase() || 'U');
