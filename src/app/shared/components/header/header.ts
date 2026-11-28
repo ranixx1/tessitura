@@ -1,4 +1,5 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, computed, inject, signal } from '@angular/core';
+
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -16,7 +17,9 @@ const AUTH_ROUTES = ['/login', '/register', '/forgot-password', '/reset-password
 export class HeaderComponent {
   private readonly router = inject(Router);
   private readonly jwtService = inject(JwtService);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
+  readonly menuOpen = signal(false);
   readonly userName = signal(this.jwtService.getUsername());
   readonly userInitial = computed(() => this.userName()?.charAt(0)?.toUpperCase() || 'U');
   readonly isAuthPage = signal(this.checkAuthPage(this.router.url));
@@ -34,8 +37,24 @@ export class HeaderComponent {
     return AUTH_ROUTES.includes(url.split('?')[0]);
   }
 
-  logout(): void {
-    this.jwtService.clearSession();
-    this.router.navigate(['/login']);
+  toggleMenu(): void { this.menuOpen.update(v => !v); }
+  toggleProfileMenu(): void {
+    this.menuOpen.update(open => !open);
   }
-}
+  closeMenu(): void { this.menuOpen.set(false); }
+
+    @HostListener('document:click', ['$event'])
+    onDocumentClick(e: MouseEvent): void {
+      if(!this.host.nativeElement.contains(e.target as Node)) this.closeMenu();
+    }
+
+    @HostListener('document:keydown.escape')
+    onEscape(): void { this.closeMenu(); }
+
+
+    logout(): void {
+      this.closeMenu();
+      this.jwtService.clearSession();
+      this.router.navigate(['/login']);
+    }
+  }
