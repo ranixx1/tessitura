@@ -9,7 +9,7 @@
   label {
     font-size: $font-size-sm;
     font-weight: $font-weight-medium;
-    color: $color-text-primary;
+    color: var(--color-text-primary);
   }
 
   &__required {
@@ -28,11 +28,11 @@
 
     padding: 0 $spacing-3;
 
-    border: 1px solid $color-border-strong;
+    border: 1px solid var(--color-border-strong);
     border-radius: $radius-md;
 
-    background-color: $color-white;
-    color: $color-text-primary;
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
 
     font-family: inherit;
     font-size: $font-size-sm;
@@ -52,8 +52,8 @@
     }
 
     &:disabled {
-      background-color: $color-gray-100;
-      color: $color-gray-500;
+      background-color: var(--color-surface-sunken);
+      color: var(--color-surface-muted)0;
       cursor: not-allowed;
     }
   }

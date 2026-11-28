@@ -26,14 +26,14 @@
 }
 
 .progress-step {
-  color: #98a2b3;
+  color: var(--color-text-muted);
   font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.3px;
 
   &.active {
-    color: #1d4ed8;
+    color: var(--color-info-fg);
   }
 }
 
@@ -58,12 +58,12 @@ form {
   &:not(:first-child) {
     margin-top: 1.25rem;
     padding-top: 1.25rem;
-    border-top: 1px solid var(--border, #e4e7ec);
+    border-top: 1px solid var(--border, var(--color-border));
   }
 }
 
 .form-section-title {
-  color: #667085;
+  color: var(--color-text-muted);
   font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
@@ -93,11 +93,11 @@ form {
     align-items: center;
     gap: 0.4rem;
 
-    color: #98a2b3;
+    color: var(--color-text-muted);
     font-size: 12.5px;
 
     &.met {
-      color: #027a48;
+      color: var(--color-success-fg);
     }
   }
 }

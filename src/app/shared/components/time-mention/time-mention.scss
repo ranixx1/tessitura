@@ -13,12 +13,12 @@
     margin: 0;
     font-size: 16px;
     font-weight: 600;
-    color: #101828;
+    color: var(--color-text-primary);
   }
 
   p {
     margin: 0;
-    color: #667085;
+    color: var(--color-text-muted);
     font-size: 14px;
     line-height: 1.5;
   }
@@ -34,12 +34,12 @@
 
   padding: 0 14px;
 
-  border: 1px solid #d0d5dd;
+  border: 1px solid var(--color-border-strong);
   border-radius: 8px;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
-  color: #101828;
+  color: var(--color-text-primary);
   font-size: 14px;
 
   box-sizing: border-box;
@@ -51,7 +51,7 @@
     box-shadow 0.2s ease;
 
   &::placeholder {
-    color: #98a2b3;
+    color: var(--color-text-muted);
   }
 
   &:focus {
@@ -77,9 +77,9 @@
 
   padding: 6px;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
-  border: 1px solid #eaecf0;
+  border: 1px solid var(--color-border);
   border-radius: 10px;
 
   box-shadow:
@@ -101,7 +101,7 @@
 
   background: transparent;
 
-  color: #344054;
+  color: var(--color-text-secondary);
 
   font-size: 14px;
 
@@ -113,7 +113,7 @@
     background-color 0.15s ease;
 
   &:hover {
-    background: #f2f4f7;
+    background: var(--color-surface-sunken);
   }
 }
 
@@ -128,7 +128,7 @@
 
   border-radius: 50%;
 
-  background: #eff8ff;
+  background: var(--color-info-bg);
 
   color: #1570ef;
 
@@ -159,11 +159,11 @@
 
   border-radius: 16px;
 
-  background: #eff8ff;
+  background: var(--color-info-bg);
 
-  border: 1px solid #b2ddff;
+  border: 1px solid var(--color-info-border);
 
-  color: #175cd3;
+  color: var(--color-info-fg);
 
   font-size: 13px;
   font-weight: 500;
@@ -184,7 +184,7 @@
 
     background: transparent;
 
-    color: #175cd3;
+    color: var(--color-info-fg);
 
     font-size: 18px;
     line-height: 1;
@@ -196,8 +196,8 @@
       color 0.15s ease;
 
     &:hover {
-      background: #dbeafe;
-      color: #101828;
+      background: var(--color-info-bg);
+      color: var(--color-text-primary);
     }
   }
 }
@@ -205,7 +205,7 @@
 .mention-loading {
   padding: 12px 0;
 
-  color: #667085;
+  color: var(--color-text-muted);
 
   font-size: 14px;
 }
@@ -213,12 +213,12 @@
 .mention-error {
   padding: 10px 12px;
 
-  border: 1px solid #fecdca;
+  border: 1px solid var(--color-danger-border);
   border-radius: 8px;
 
-  background: #fef3f2;
+  background: var(--color-danger-bg);
 
-  color: #b42318;
+  color: var(--color-danger-fg);
 
   font-size: 13px;
 }

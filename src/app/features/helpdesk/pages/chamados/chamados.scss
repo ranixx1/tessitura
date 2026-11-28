@@ -1,7 +1,7 @@
 .chamados-page {
   min-height: 100vh;
   padding: 40px;
-  background: #f6f8fb;
+  background: var(--color-background);
   box-sizing: border-box;
 }
 
@@ -16,7 +16,7 @@
 .chamados-header-content {
   h1 {
     margin: 0;
-    color: #172033;
+    color: var(--color-text-primary);
     font-size: 32px;
     font-weight: 700;
     letter-spacing: -0.5px;
@@ -24,7 +24,7 @@
 
   p {
     margin: 8px 0 0;
-    color: #667085;
+    color: var(--color-text-muted);
     font-size: 15px;
   }
 }
@@ -72,7 +72,7 @@
   padding: 16px 0;
   margin-bottom: 32px;
   background: transparent;
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .filter-group {
@@ -82,7 +82,7 @@
   min-width: 0;
 
   label {
-    color: #8c93a1;
+    color: var(--color-text-muted);
     font-size: 13px;
     font-weight: 500;
   }
@@ -92,21 +92,21 @@
     width: 100%;
     height: 40px;
     padding: 0 12px;
-    background: #f9fafb;
+    background: var(--color-surface-muted);
     border: 1px solid transparent;
     border-radius: 8px;
-    color: #111827;
+    color: var(--color-text-primary);
     font-size: 14px;
     outline: none;
     transition: all 0.2s ease;
 
     &:hover {
-      background: #f3f4f6;
+      background: var(--color-surface-sunken);
     }
 
     &:focus {
-      background: #ffffff;
-      border-color: #d1d5db;
+      background: var(--color-surface);
+      border-color: var(--color-border-strong);
       box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
     }
   }
@@ -122,7 +122,7 @@
   }
 
   input[type="text"]::placeholder {
-    color: #a1a1aa;
+    color: var(--color-text-muted);
   }
 }
 
@@ -140,9 +140,9 @@
   padding: 0 14px;
   height: 36px;
   border-radius: 9999px;
-  border: 1px solid #e5e7eb;
-  background: #ffffff;
-  color: #6b7280;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
@@ -156,15 +156,15 @@
   }
 
   &:hover {
-    border-color: #d1d5db;
-    color: #374151;
-    background: #f9fafb;
+    border-color: var(--color-border-strong);
+    color: var(--color-text-secondary);
+    background: var(--color-surface-muted);
   }
 
   &.active {
     border-color: #3b82f6;
-    background: #eff6ff;
-    color: #1d4ed8;
+    background: var(--color-info-bg);
+    color: var(--color-info-fg);
   }
 }
 
@@ -191,35 +191,35 @@
 .empty-state {
   padding: 48px 24px;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
-  border: 1px solid #e4e7ec;
+  border: 1px solid var(--color-border);
   border-radius: 10px;
 
   text-align: center;
 }
 
 .loading-state {
-  color: #667085;
+  color: var(--color-text-muted);
   font-size: 14px;
 }
 
 .error-state {
-  color: #b42318;
-  background: #fef3f2;
-  border-color: #fecdca;
+  color: var(--color-danger-fg);
+  background: var(--color-danger-bg);
+  border-color: var(--color-danger-border);
 }
 
 .empty-state {
   h2 {
     margin: 0;
-    color: #344054;
+    color: var(--color-text-secondary);
     font-size: 20px;
   }
 
   p {
     margin: 8px 0 0;
-    color: #667085;
+    color: var(--color-text-muted);
     font-size: 14px;
   }
 }
@@ -242,9 +242,9 @@
 
   padding: 22px;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
-  border: 1px solid #e4e7ec;
+  border: 1px solid var(--color-border);
   border-radius: 12px;
 
   text-align: left;
@@ -259,7 +259,7 @@
   &:hover {
     transform: translateY(-2px);
 
-    border-color: #c7d7fe;
+    border-color: var(--color-border-strong);
 
     box-shadow:
       0 8px 24px rgba(16, 24, 40, 0.08),
@@ -278,7 +278,7 @@
 }
 
 .chamado-code {
-  color: #667085;
+  color: var(--color-text-muted);
   font-size: 13px;
   font-weight: 600;
 }
@@ -299,23 +299,23 @@
 }
 
 .status-aberto {
-  color: #175cd3;
-  background: #eff8ff;
+  color: var(--color-info-fg);
+  background: var(--color-info-bg);
 }
 
 .status-em-progresso {
-  color: #b54708;
-  background: #fffaeb;
+  color: var(--color-warning-fg);
+  background: var(--color-warning-bg);
 }
 
 .status-aguardando-usuario {
-  color: #6941c6;
-  background: #f9f5ff;
+  color: var(--color-purple-fg);
+  background: var(--color-purple-bg);
 }
 
 .status-fechado {
-  color: #344054;
-  background: #f2f4f7;
+  color: var(--color-text-secondary);
+  background: var(--color-surface-sunken);
 }
 
 .chamado-card-content {
@@ -324,7 +324,7 @@
   h2 {
     margin: 0 0 10px;
 
-    color: #101828;
+    color: var(--color-text-primary);
 
     font-size: 18px;
     line-height: 1.35;
@@ -334,7 +334,7 @@
   p {
     margin: 0;
 
-    color: #667085;
+    color: var(--color-text-muted);
 
     font-size: 14px;
     line-height: 1.55;
@@ -357,7 +357,7 @@
 
   margin-top: 20px;
 
-  color: #475467;
+  color: var(--color-text-secondary);
 
   font-size: 12px;
 }
@@ -373,7 +373,7 @@
 
     margin-left: 4px;
 
-    color: #98a2b3;
+    color: var(--color-text-muted);
   }
 }
 
@@ -383,7 +383,7 @@
   right: 20px;
   bottom: 18px;
 
-  color: #98a2b3;
+  color: var(--color-text-muted);
 
   font-size: 20px;
 
@@ -393,7 +393,7 @@
 }
 
 .chamado-card:hover .chamado-card-arrow {
-  color: #1d4ed8;
+  color: var(--color-info-fg);
   transform: translateX(3px);
 }
 
@@ -402,15 +402,15 @@
 }
 
 .prioridade-baixa {
-  color: #027a48;
+  color: var(--color-success-fg);
 }
 
 .prioridade-normal {
-  color: #475467;
+  color: var(--color-text-secondary);
 }
 
 .prioridade-alta {
-  color: #b42318;
+  color: var(--color-danger-fg);
 }
 
 @media (max-width: 1100px) {

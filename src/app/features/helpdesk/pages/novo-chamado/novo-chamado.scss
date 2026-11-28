@@ -18,7 +18,7 @@
     padding: 0;
     margin-bottom: $spacing-4;
 
-    color: $color-text-secondary;
+    color: var(--color-text-secondary);
     font-size: 0.9rem;
     font-weight: $font-weight-semibold;
 
@@ -34,12 +34,12 @@
     margin: 0 0 $spacing-2;
     font-size: $font-size-3xl;
     font-weight: $font-weight-bold;
-    color: $color-text-primary;
+    color: var(--color-text-primary);
   }
 
   p {
     margin: 0;
-    color: $color-text-secondary;
+    color: var(--color-text-secondary);
     font-size: $font-size-md;
   }
 }
@@ -48,7 +48,7 @@
   max-width: 800px;
   margin: 0 auto;
   padding: $spacing-8 0;
-  color: $color-text-secondary;
+  color: var(--color-text-secondary);
 }
 
 // error/success viram <app-alert>, subtópico/prioridade/escopo viram
@@ -82,19 +82,19 @@ app-alert {
 
 .section-header {
   padding-bottom: $spacing-3;
-  border-bottom: 1px solid $color-gray-100;
+  border-bottom: 1px solid var(--color-surface-sunken);
 
   h2 {
     margin: 0 0 $spacing-1;
     font-size: $font-size-lg;
     font-weight: $font-weight-semibold;
-    color: $color-text-primary;
+    color: var(--color-text-primary);
   }
 
   p {
     margin: 0;
     font-size: $font-size-sm;
-    color: $color-text-secondary;
+    color: var(--color-text-secondary);
   }
 }
 
@@ -110,7 +110,7 @@ app-alert {
   gap: $spacing-4;
 
   padding-top: $spacing-6;
-  border-top: 1px solid $color-border;
+  border-top: 1px solid var(--color-border);
 }
 
 @include respond-below(md) {
@@ -130,7 +130,7 @@ app-alert {
 }
 
 .form-field label {
-  color: #344054;
+  color: var(--color-text-secondary);
   font-size: 14px;
   font-weight: 600;
 }
@@ -141,15 +141,15 @@ app-alert {
 
   padding: 12px 14px;
 
-  border: 1px solid #d0d5dd;
+  border: 1px solid var(--color-border-strong);
   border-radius: 8px;
 
   font-family: inherit;
   font-size: 14px;
   line-height: 1.5;
 
-  color: #101828;
-  background: #ffffff;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
 
   resize: vertical;
 
@@ -170,11 +170,11 @@ app-alert {
 }
 
 .description-input::placeholder {
-  color: #98a2b3;
+  color: var(--color-text-muted);
 }
 
 .field-error {
-  color: #b42318;
+  color: var(--color-danger-fg);
   font-size: 13px;
 }
 
@@ -186,10 +186,10 @@ app-alert {
   margin-top: 20px;
   padding: 20px;
 
-  border: 1px solid #eaecf0;
+  border: 1px solid var(--color-border);
   border-radius: 10px;
 
-  background: #f9fafb;
+  background: var(--color-surface-muted);
 }
 
 .team-mention-section .section-header {
@@ -201,7 +201,7 @@ app-alert {
 .team-mention-section h3 {
   margin: 0;
 
-  color: #101828;
+  color: var(--color-text-primary);
 
   font-size: 15px;
   font-weight: 600;
@@ -210,7 +210,7 @@ app-alert {
 .team-mention-section p {
   margin: 0;
 
-  color: #667085;
+  color: var(--color-text-muted);
 
   font-size: 13px;
 }
@@ -227,12 +227,12 @@ app-alert {
 
   box-sizing: border-box;
 
-  border: 1px solid #d0d5dd;
+  border: 1px solid var(--color-border-strong);
   border-radius: 8px;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
-  color: #101828;
+  color: var(--color-text-primary);
 
   font-size: 14px;
 
@@ -251,7 +251,7 @@ app-alert {
 }
 
 .mention-input::placeholder {
-  color: #98a2b3;
+  color: var(--color-text-muted);
 }
 
 .mention-dropdown {
@@ -269,9 +269,9 @@ app-alert {
 
   padding: 6px;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
-  border: 1px solid #eaecf0;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
 
   box-shadow:
@@ -293,7 +293,7 @@ app-alert {
 
   background: transparent;
 
-  color: #344054;
+  color: var(--color-text-secondary);
 
   text-align: left;
 
@@ -306,7 +306,7 @@ app-alert {
 }
 
 .mention-option:hover {
-  background: #f2f4f7;
+  background: var(--color-surface-sunken);
 }
 
 .mention-icon {
@@ -319,7 +319,7 @@ app-alert {
 
   border-radius: 6px;
 
-  background: #eff8ff;
+  background: var(--color-info-bg);
 
   color: #1570ef;
 
@@ -345,11 +345,11 @@ app-alert {
 
   border-radius: 16px;
 
-  background: #eff8ff;
+  background: var(--color-info-bg);
 
-  border: 1px solid #b2ddff;
+  border: 1px solid var(--color-info-border);
 
-  color: #175cd3;
+  color: var(--color-info-fg);
 
   font-size: 13px;
 
@@ -371,7 +371,7 @@ app-alert {
 
   background: transparent;
 
-  color: #175cd3;
+  color: var(--color-info-fg);
 
   font-size: 16px;
   line-height: 1;

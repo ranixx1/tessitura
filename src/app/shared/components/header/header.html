@@ -2,9 +2,13 @@
 <div class="header-wrapper">
     <header class="top-header">
         <a routerLink="/portal" class="logo" aria-label="Ir para o portal Tessitura">
-            <img src="svg/logo-lockup.svg" alt="Tessitura" />
+            <svg viewBox="0 0 150 40" role="img" aria-hidden="true" focusable="false">
+                <rect x="13" y="6" width="8" height="26" rx="1.5" fill="#1d4ed8" />
+                <rect x="4" y="15" width="26" height="8" rx="1.5" fill="#1e3a8a" />
+                <text x="38" y="28" font-size="22" font-weight="700" letter-spacing="-0.02em" fill="currentColor"
+                    font-family="Inter, system-ui, sans-serif">tessitura</text>
+            </svg>
         </a>
-
         <nav aria-label="Navegação principal">
             <a routerLink="/helpdesk" routerLinkActive="active">Helpdesk</a>
             <a routerLink="/admin/users" routerLinkActive="active">Admin</a>
@@ -16,6 +20,8 @@
                 aria-haspopup="true" (click)="toggleProfileMenu()">
                 {{ userInitial() }}
             </button>
+
+            @if (menuOpen()) {
 
             @if (menuOpen()) {
             <div class="profile-menu">
@@ -39,7 +45,38 @@
                     <span>Segurança da conta</span>
                     <span class="option-arrow">›</span>
                 </button>
+
+                <div class="profile-divider"></div>
+
+                <button type="button" class="profile-option theme-option" (click)="themeService.toggleTheme()"
+                    [attr.aria-pressed]="themeService.theme() === 'dark'">
+
+                    <span class="theme-label">
+                        @if (themeService.theme() === 'dark') {
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path d="M12 2v2"></path>
+                            <path d="M12 20v2"></path>
+                            <path d="m4.93 4.93 1.42 1.42"></path>
+                            <path d="m17.65 17.65 1.42 1.42"></path>
+                            <path d="M2 12h2"></path>
+                            <path d="M20 12h2"></path>
+                            <path d="m6.35 17.65-1.42 1.42"></path>
+                            <path d="m19.07 4.93-1.42 1.42"></path>
+                        </svg>
+                        <span>Modo claro</span>
+                        } @else {
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path>
+                        </svg>
+                        <span>Modo escuro</span>
+                        }
+                    </span>
+                </button>
             </div>
+            }
+
+
             }
 
             <button type="button" class="logout" (click)="logout()"

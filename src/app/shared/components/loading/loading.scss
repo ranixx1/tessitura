@@ -9,7 +9,7 @@
   &__spinner {
     display: block;
 
-    border: 3px solid $color-gray-200;
+    border: 3px solid var(--color-border);
     border-top-color: $color-primary;
     border-radius: $radius-full;
 
@@ -17,7 +17,7 @@
   }
 
   &__message {
-    color: $color-text-secondary;
+    color: var(--color-text-secondary);
     font-size: $font-size-sm;
   }
 
