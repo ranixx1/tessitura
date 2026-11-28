@@ -12,25 +12,25 @@
 
   &--success {
     color: $color-success;
-    background-color: #f0fdf4;
-    border-color: #bbf7d0;
+    background-color: var(--color-success-bg);
+    border-color: var(--color-success-border);
   }
 
   &--error {
     color: $color-danger;
-    background-color: #fef2f2;
-    border-color: #fecaca;
+    background-color: var(--color-danger-bg);
+    border-color: var(--color-danger-border);
   }
 
   &--warning {
     color: $color-warning;
-    background-color: #fffbeb;
-    border-color: #fde68a;
+    background-color: var(--color-warning-bg);
+    border-color: var(--color-warning-border);
   }
 
   &--info {
     color: $color-info;
-    background-color: #eff6ff;
-    border-color: #bfdbfe;
+    background-color: var(--color-info-bg);
+    border-color: var(--color-info-border);
   }
 }

@@ -41,14 +41,6 @@ export const routes: Routes = [
   },
 
   {
-    path: 'kyc',
-    loadChildren: () =>
-      import('./features/kyc/kyc.routes').then(
-        (m) => m.KYC_ROUTES,
-      ),
-  },
-
-  {
     path: 'admin',
     canActivate: [authGuard, roleGuard],
     data: {

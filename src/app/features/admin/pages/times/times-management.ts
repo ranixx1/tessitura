@@ -278,4 +278,12 @@ export class TimeManagementComponent implements OnInit {
             usuario => usuario.id === userId,
         );
     }
+
+    fecharModal(): void {
+        this.timeSelecionado = null;
+        this.usuarioSelecionado = null;
+        this.errorMessage = '';
+        this.successMessage = '';
+        
+    }
 }
