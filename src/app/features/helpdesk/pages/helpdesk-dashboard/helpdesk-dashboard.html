@@ -1,46 +1,37 @@
 <div class="helpdesk-page">
 
   <header class="helpdesk-header">
-    <div>
-      <h1>Helpdesk</h1>
-      <p>
-        Gerencie seus chamados e solicite suporte.
-      </p>
-    </div>
+    <h1>Helpdesk</h1>
+    <p>Gerencie seus chamados e solicite suporte.</p>
   </header>
 
   <section class="helpdesk-actions">
 
-    <a
-      routerLink="/portal"
-      class="helpdesk-card"
-    >
-      <span class="helpdesk-card-icon">+</span>
-
-      <div>
+    <a routerLink="/portal" class="helpdesk-card">
+      <span class="helpdesk-card-icon" aria-hidden="true">+</span>
+      <div class="helpdesk-card-content">
         <h2>Abrir chamado</h2>
-        <p>
-          Solicite suporte através dos portais disponíveis.
-        </p>
+        <p>Solicite suporte através dos portais disponíveis.</p>
       </div>
-
-      <span class="helpdesk-card-arrow">→</span>
+      <span class="helpdesk-card-arrow" aria-hidden="true">→</span>
     </a>
 
-    <a
-      routerLink="/helpdesk/chamados"
-      class="helpdesk-card"
-    >
-      <span class="helpdesk-card-icon">≡</span>
-
-      <div>
+    <a routerLink="/helpdesk/chamados" class="helpdesk-card">
+      <span class="helpdesk-card-icon" aria-hidden="true">≡</span>
+      <div class="helpdesk-card-content">
         <h2>Ver chamados</h2>
-        <p>
-          Consulte e acompanhe os chamados disponíveis.
-        </p>
+        <p>Consulte e acompanhe os chamados disponíveis.</p>
       </div>
+      <span class="helpdesk-card-arrow" aria-hidden="true">→</span>
+    </a>
 
-      <span class="helpdesk-card-arrow">→</span>
+    <a routerLink="/portal/novo" class="helpdesk-card">
+      <span class="helpdesk-card-icon" aria-hidden="true">◫</span>
+      <div class="helpdesk-card-content">
+        <h2>Criar portal</h2>
+        <p>Crie seu próprio portal.</p>
+      </div>
+      <span class="helpdesk-card-arrow" aria-hidden="true">→</span>
     </a>
 
   </section>

@@ -4,13 +4,15 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/ro
 import { filter } from 'rxjs/operators';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { JwtService } from '../../../core/services/jwt.service';
+import { ThemeToggleComponent } from '../theme/theme-toggle';
+
 
 const AUTH_ROUTES = ['/login', '/register', '/forgot-password', '/reset-password'];
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, ThemeToggleComponent],
   templateUrl: './header.html',
   styleUrl: './header.scss'
 })
@@ -22,7 +24,10 @@ export class HeaderComponent {
   readonly themeService = inject(ThemeService);
   readonly menuOpen = signal(false);
   readonly userName = signal(this.jwtService.getUsername());
-  readonly userInitial = computed(() => this.userName()?.charAt(0)?.toUpperCase() || 'U');
+  readonly userRole = computed(() => {
+    const role = this.jwtService.getRole() ?? '';
+    return role.replace(/^ROLE_/, '');
+  }); readonly userInitial = computed(() => this.userName()?.charAt(0)?.toUpperCase() || 'U');
   readonly isAuthPage = signal(this.checkAuthPage(this.router.url));
 
   constructor() {
@@ -44,18 +49,18 @@ export class HeaderComponent {
   }
   closeMenu(): void { this.menuOpen.set(false); }
 
-    @HostListener('document:click', ['$event'])
-    onDocumentClick(e: MouseEvent): void {
-      if(!this.host.nativeElement.contains(e.target as Node)) this.closeMenu();
-    }
-
-    @HostListener('document:keydown.escape')
-    onEscape(): void { this.closeMenu(); }
-
-
-    logout(): void {
-      this.closeMenu();
-      this.jwtService.clearSession();
-      this.router.navigate(['/login']);
-    }
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(e: MouseEvent): void {
+    if (!this.host.nativeElement.contains(e.target as Node)) this.closeMenu();
   }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void { this.closeMenu(); }
+
+
+  logout(): void {
+    this.closeMenu();
+    this.jwtService.clearSession();
+    this.router.navigate(['/login']);
+  }
+}

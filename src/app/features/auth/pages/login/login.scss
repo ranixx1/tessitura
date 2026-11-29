@@ -15,8 +15,11 @@
 }
 
 .login-logo {
-  height: 40px;
+  display: block;
+  height: 32px;
   width: auto;
+  overflow: visible;
+  color: var(--color-text-primary);
 }
 
 .login-eyebrow {

@@ -1,7 +1,8 @@
 <div class="login-page">
   <app-card class="login-card">
     <div class="login-header">
-<img src="/svg/logo-lockup.svg" alt="Tessitura" class="login-logo">    </div>
+      <app-logo class="login-logo" />
+    </div>
 
     @if (errorMessage) {
     <app-alert type="error" [message]="errorMessage" />

@@ -404,3 +404,10 @@
     transform: translateY(0);
   }
 }
+
+.auth-theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1000;
+}

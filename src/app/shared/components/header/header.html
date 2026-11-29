@@ -30,7 +30,7 @@
 
                     <div class="profile-identity">
                         <strong>{{ userName() }}</strong>
-                        <span>Informações da conta</span>
+                        <span>{{ userRole() }}</span>
                     </div>
                 </div>
 
@@ -91,4 +91,7 @@
         </div>
     </header>
 </div>
+}
+@else {
+<app-theme-toggle class="auth-theme-toggle" />
 }

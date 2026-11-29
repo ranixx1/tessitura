@@ -18,6 +18,7 @@ import { InputComponent } from '../../../../shared/components/input/input';
 import { CardComponent } from '../../../../shared/components/card/card';
 import { LoadingComponent } from '../../../../shared/components/loading/loading';
 import { AlertComponent } from '../../../../shared/components/alert/alert';
+import { LogoComponent } from '../../../../shared/components/logo/logo';
 
 @Component({
   selector: 'app-register',
@@ -31,7 +32,8 @@ import { AlertComponent } from '../../../../shared/components/alert/alert';
     CardComponent,
     LoadingComponent,
     AlertComponent,
-  ],
+    LogoComponent
+],
   templateUrl: './register.html',
   styleUrl: './register.scss',
 })
