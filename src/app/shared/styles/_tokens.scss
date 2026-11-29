@@ -149,6 +149,9 @@ $navbar-height: 64px;
 :root {
   color-scheme: light;
 
+  --page-max: 78rem;
+  --page-gutter: 1.5rem;
+
   --color-background: #{$color-background};
   --color-surface: #{$color-surface};
 
@@ -183,6 +186,9 @@ $navbar-height: 64px;
 
 :root[data-theme='dark'] {
   color-scheme: dark;
+
+  --page-max: 78rem;
+  --page-gutter: 1.5rem;
 
   --color-background: #0f172a;
   --color-surface: #1e293b;
