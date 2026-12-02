@@ -4,7 +4,7 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/ro
 import { filter } from 'rxjs/operators';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { JwtService } from '../../../core/services/jwt.service';
-import { ThemeToggleComponent } from '../theme/theme-toggle';
+import { ThemeToggleComponent } from '../theme-toggle/theme-toggle';
 
 
 const AUTH_ROUTES = ['/login', '/register', '/forgot-password', '/reset-password'];
@@ -21,6 +21,8 @@ export class HeaderComponent {
   private readonly jwtService = inject(JwtService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
+
+  readonly isAdminPage = signal(this.checkAdminPage(this.router.url));
   readonly themeService = inject(ThemeService);
   readonly menuOpen = signal(false);
   readonly userName = signal(this.jwtService.getUsername());
@@ -36,11 +38,20 @@ export class HeaderComponent {
         filter((e): e is NavigationEnd => e instanceof NavigationEnd),
         takeUntilDestroyed()
       )
-      .subscribe(e => this.isAuthPage.set(this.checkAuthPage(e.urlAfterRedirects)));
+      .subscribe(e => {
+        this.isAuthPage.set(this.checkAuthPage(e.urlAfterRedirects));
+        this.isAdminPage.set(this.checkAdminPage(e.urlAfterRedirects));
+      });
   }
 
   private checkAuthPage(url: string): boolean {
     return AUTH_ROUTES.includes(url.split('?')[0]);
+  }
+
+  private checkAdminPage(url: string): boolean {
+    const path = url.split('?')[0];
+
+    return path === '/admin' || path.startsWith('/admin/');
   }
 
   toggleMenu(): void { this.menuOpen.update(v => !v); }

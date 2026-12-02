@@ -17,10 +17,11 @@ export const APP_ROUTES = {
     ROOT: 'admin',
     DASHBOARD: 'dashboard',
     USERS: 'users',
+    TIMES: 'times',
+    PORTALS: 'portals',
     ROLES: 'roles',
     PERMISSIONS: 'permissions',
   },
-
   HELPDESK: {
     ROOT: 'helpdesk',
   },

@@ -11,7 +11,9 @@
         </a>
         <nav aria-label="Navegação principal">
             <a routerLink="/helpdesk" routerLinkActive="active">Helpdesk</a>
-            <a routerLink="/admin/users" routerLinkActive="active">Admin</a>
+            <a routerLink="/admin/users" [class.active]="isAdminPage()">
+                Admin
+            </a>
         </nav>
 
         <div class="user">

@@ -32,7 +32,7 @@ export const HELPDESK_ROUTES: Routes = [
     path: 'novo',
     canActivate: [authGuard],
     loadComponent: () =>
-      import('./pages/novo-chamado/novo-chamado')
+      import('./../portal/pages/novo-chamado/novo-chamado')
         .then(m => m.NovoChamadoComponent),
   },
 

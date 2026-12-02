@@ -1,0 +1,164 @@
+<div class="portals-page">
+  <header class="portals-header">
+    <div class="portals-header-titles">
+      <h1>Portais</h1>
+      <p>Gerencie os portais e suas configurações.</p>
+    </div>
+
+    <div class="portals-header-actions">
+      <app-button variant="secondary" [disabled]="loading" (click)="carregarPortais()">
+        ↻ {{ loading ? 'Atualizando...' : 'Atualizar' }}
+      </app-button>
+
+      <app-button variant="primary" (click)="abrirFormulario()">
+        + Novo portal
+      </app-button>
+    </div>
+  </header>
+
+  @if (errorMessage) {
+  <app-alert [message]="errorMessage" type="error" />
+  }
+
+  @if (successMessage) {
+  <app-alert [message]="successMessage" type="success" />
+  }
+
+  @if (mostrarFormulario) {
+  <section class="portal-form-card">
+    <div class="portal-form-header">
+      <h2>Novo portal</h2>
+      <p>Preencha os dados para cadastrar um portal.</p>
+    </div>
+
+    <form (ngSubmit)="criarPortal()">
+      <div class="form-field">
+        <label for="portalNome">Nome</label>
+        <input id="portalNome" type="text" name="nome" [(ngModel)]="novoPortal.nome" placeholder="Ex.: Suporte"
+          maxlength="100" required />
+      </div>
+
+      <div class="form-field">
+        <label for="portalDescricao">Descrição</label>
+        <textarea id="portalDescricao" name="descricao" [(ngModel)]="novoPortal.descricao"
+          placeholder="Descreva a finalidade do portal" maxlength="200" rows="3"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <app-button variant="secondary" [disabled]="saving" (click)="cancelarFormulario()">
+          Cancelar
+        </app-button>
+
+        <app-button variant="primary" type="submit" [disabled]="saving || !novoPortal.nome.trim()">
+          {{ saving ? 'Salvando...' : 'Criar portal' }}
+        </app-button>
+      </div>
+    </form>
+  </section>
+  }
+
+  <div class="portals-toolbar">
+    <div class="search-wrapper">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+
+      <input type="search" class="portals-search" placeholder="Buscar por nome, código ou descrição..."
+        [(ngModel)]="filtroTexto" aria-label="Buscar portais" />
+
+      @if (filtroTexto) {
+      <button type="button" class="clear-search" (click)="filtroTexto = ''" aria-label="Limpar pesquisa">
+        ×
+      </button>
+      }
+    </div>
+
+    <span class="portal-count">
+      {{ portaisFiltrados.length }}
+      {{ portaisFiltrados.length === 1 ? 'portal encontrado' : 'portais encontrados' }}
+    </span>
+  </div>
+
+  @if (loading) {
+  <app-loading />
+  } @else {
+  <div class="portals-table-card">
+    <div class="table-responsive">
+      <table class="portals-table">
+        <thead>
+          <tr>
+            <th>Portal</th>
+            <th>Código</th>
+            <th>Descrição</th>
+            <th>Criado em</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (portal of portaisFiltrados; track portal.id) {
+          <tr>
+            <td>
+              <div class="portal-cell">
+                <div class="portal-avatar">
+                  {{ portal.sigla || portal.nome.substring(0, 2).toUpperCase() }}
+                </div>
+
+                <div class="portal-cell-info">
+                  <strong>{{ portal.nome }}</strong>
+                  <small>ID #{{ portal.id }}</small>
+                </div>
+              </div>
+            </td>
+
+            <td>
+              <span class="portal-code">{{ portal.codigo }}</span>
+            </td>
+
+            <td>
+              <span class="portal-description">
+                {{ portal.descricao || 'Sem descrição' }}
+              </span>
+            </td>
+
+            <td>
+              {{ portal.criadoEm ? (portal.criadoEm | date:'dd/MM/yyyy') : '—' }}
+            </td>
+
+            <td>
+              <div class="portal-actions">
+                <button type="button" class="detail-link" (click)="abrirGerenciamento(portal)">
+                  Gerenciar →
+                </button>
+
+                <app-button variant="danger" [disabled]="deletingId === portal.id" (click)="excluirPortal(portal)">
+                  {{ deletingId === portal.id ? 'Excluindo...' : 'Excluir' }}
+                </app-button>
+              </div>
+            </td>
+          </tr>
+          } @empty {
+          <tr>
+            <td colspan="5" class="empty-row">
+              <div class="empty-content">
+                <span class="empty-icon" aria-hidden="true">▤</span>
+
+                <strong>
+                  {{ filtroTexto ? 'Nenhum portal encontrado' : 'Nenhum portal cadastrado' }}
+                </strong>
+
+                <p>
+                  {{
+                  filtroTexto
+                  ? 'Tente pesquisar utilizando outros termos.'
+                  : 'Os portais cadastrados aparecerão aqui.'
+                  }}
+                </p>
+              </div>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+  }
+</div>
