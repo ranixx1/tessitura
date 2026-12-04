@@ -471,8 +471,6 @@ Reusable UI components, directives, pipes, utilities and design-system resources
 | User Portal        | 🟢 In progress  |
 | Administration     | ⚪ Not started  |
 | Help Desk          | 🟢 In progress  |
-| KYC                | ⚪ Not started  |
-| Analytics          | ⚪ Not started  |
 | Security & Quality | ⚪ Not started  |
 | Performance        | ⚪ Not started  |
 | Production         | ⚪ Not started  |
@@ -508,8 +506,6 @@ src/
 │   │   ├── portal/
 │   │   ├── admin/
 │   │   ├── helpdesk/
-│   │   ├── kyc/
-│   │   └── analytics/
 │   │
 │   └── shared/
 │       ├── components/
@@ -592,10 +588,6 @@ User Portal
 Administration
     ↓
 Help Desk
-    ↓
-KYC
-    ↓
-Analytics
     ↓
 Security & Quality
     ↓
